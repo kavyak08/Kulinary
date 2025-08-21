@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up for Kulinary</title>
+    <link rel="stylesheet" href="{% static 'login/css/style.css' %}" type="text/css">
+
+</head>
+<body >
+<div class="container">
+    <div class="sign"style="background-image: url('{% static 'login/images/body-bg.jpg' %}');">
+
+        <img src="#"><br><br>
+        <h1 style="background-color:white">New Here? Create Your Account Now!</h1><br><br>
+
+        <div >
+        <form method="POST" action="{% url 'save_user' %}" name="myform" id="signupForm">
+                {% csrf_token %}
+
+                <input class="inp" type="text" name="fname" id="fname" placeholder="Full Name"><br><br>
+                <input class="inp" type="text" name="usrn" id="usrn" placeholder="Username"><br><br>
+
+                <input class="inp" type="text" name="mob" id="mob" placeholder="Mobile"><br><br>
+                <input class="inp" type="email" name="email" id="email" placeholder="Email Address"><br><br>
+                <input class="inp" type="password" name="pswd" id="pswd" placeholder="Password"><br><br>
+                <input class="inp" type="password" name="rpswd" id="rpswd" placeholder="Confirm Password"><br><br>
+                <button class="btn2" type="submit">Sign Up</button><br><br>
+
+            </form>
+            <a class="fp" style="margin-right:410px;padding-top:30px;text-decoration:none;font-size:15px" href="{% url 'login' %}">Already a member?</a>
+        </div>
+
+    </div>
+
+</div>
+
+<!--<script>-->
+<!--            function validation_fn(){-->
+<!--            fn = document.myform.fname.value;-->
+<!--            un = document.myform.usrn.value;-->
+<!--            em = document.myform.email.value;-->
+<!--            mb = document.myform.mob.value;-->
+<!--            pwd = document.myform.pswd.value;-->
+<!--            rpwd = document.myform.rpswd.value;-->
+
+
+<!--            if(un == "" | un == null){-->
+<!--                alert("User name cannot be blank or null!")-->
+<!--            }-->
+
+<!--            else if(em == "" | em == null){-->
+<!--                 alert("Email field cannot be blank or null")-->
+<!--            }-->
+
+<!--           else if(mb == "" | mb == null){-->
+<!--                 alert("Mobile is required field")-->
+
+<!--           }-->
+
+
+<!--            else if(pwd.length <6) {-->
+<!--                alert("Password must be at least 6 characters long!")-->
+<!--            }-->
+
+<!--            else if(pwd != rpwd){-->
+<!--                  alert("Passwords doesn't match" )-->
+
+<!--        }-->
+
+<!--       }-->
+
+<!--</script>-->
+
+
+<script src="{% static 'login/js/validation.js' %}"></script>
+
+</body>
+</html>

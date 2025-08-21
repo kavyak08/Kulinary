@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Login|Kulina</title>
+    <link rel="stylesheet" href="{% static 'login/css/style.css' %}" type="text/css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="login" style="background-image: url('{% static 'login/images/body-bg.jpg' %});">
+
+        <form method="POST" action="{% url 'user_login' %}">
+        {% csrf_token %}
+        <input class="inp" type="text" name="usrn" placeholder="Username,Mobile or Email"><br><br>
+        <input class="inp" type="password" name="pswd" placeholder="Password"><br><br>
+
+        <button class="btn2" type="submit">Login</button><br><br>
+
+        </form>
+
+        <a href="#" class="fp">Forgotten Password?</a>
+
+        <hr><br><br>
+
+        <div class="" style="text-align:center;">
+            <p class="txt">New member? <a class="fp" href="{% url 'signup' %}" style="text-decoration:none;">Sign Up</a>
+</p>
+        </div>
+    </div>
+
+
+    <div class="login-desc">
+        <img src="#"><br><br>
+        <h1>Welcome Back! Let’s Cook Up Something Special.</h1>
+
+    </div>
+
+</div>
+
+</body>
+</html>
